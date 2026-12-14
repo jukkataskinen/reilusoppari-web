@@ -4,6 +4,25 @@ Päätökset, jotka eivät ole CLAUDE.md:ssä. Uusin ensin.
 
 ---
 
+## 2026-12-14 — npm audit: 7/9 haavoittuvuutta korjattu, mukana kriittinen `cross-spawn`
+
+`npm audit` löysi yöajon terveystarkistuksessa 9 haavoittuvuutta (1 kriittinen, 7 moderate,
+1 high). Kriittinen oli `cross-spawn` 7.0.0–7.1.0 (komentoinjektio Windowsissa eräjen
+tiedostojen ja kenoviivojen kautta, GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh,
+GHSA-w3gc-668g-rf8f) — kehitysriippuvuus, ei ajonaikainen tuotantoriski tällä palvelimella,
+mutta korjattu silti koska `npm audit fix` korjasi sen olemassa olevan semver-alueen sisällä.
+
+`npm audit fix` (ei `--force`) korjasi 7/9: `cross-spawn` ja kuusi `@typescript-eslint/*`-
+ketjun `minimatch`-haavoittuvuutta. Muutos on vain `package-lock.json`:ssa, `package.json`
+ennallaan.
+
+Jäljellä yksi, sama kuin esinetti-webissä ja sama kuin BLOCKERS.md:n kohdassa 8
+(2026-11-05): `postcss` (high) `next`:in sisällä, korjaus vaatisi `next@16.5.1`:n
+(pääversion nosto). Ei tehty yötyössä — iso, oma testattava tehtävä, odottaa Jukan
+päätöstä samasta kohdasta. Build-aikainen riski (CSS-käännös), ei ajonaikainen.
+
+`npm run lint && npm run typecheck && npm run test` (168/168) ja `npm run build` vihreinä.
+
 ## 2026-11-07 — Tietosuojaselosteen ja käyttöehtojen lisäykset (Jukka hyväksyi 7.11.2026)
 
 **Päätös:** tietosuojaselosteeseen kolme uutta kohtaa Jukan sanamuodoin:

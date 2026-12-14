@@ -475,3 +475,23 @@ Kerro, haluatko että seuraava yöajo yrittää sitä omana isompana tehtävän�
 
 `PLAN.md`:n jäljellä olevat merkitsemättömät kohdat ovat ennallaan. Seuraava yöajo: tarkista,
 onko jokin näistä tai kohta 8 muuttunut, ennen kuin etsit uutta tehtävää.
+
+## Yöajo 2026-12-14: kriittinen `cross-spawn`-haavoittuvuus ja `minimatch` korjattu, vain `postcss`/Next 16 jäljellä
+
+Ei avoimia PR:iä tätä yöajoa aloitettaessa (main ajan tasalla #22:een asti). `PLAN.md`:n kaksi
+jäljellä olevaa merkitsemätöntä kohtaa (`LAUNCH_MODE=live`, aidot kuvakaappaukset) ovat edelleen
+Jukan tehtäviä tai riippuvat sovelluksen olemassaolosta — ei muuttuneet.
+
+Terveystarkistuksessa `npm audit` löysi 9 haavoittuvuutta, mukana uusi kriittinen: `cross-spawn`
+7.0.0–7.1.0 (komentoinjektio Windowsissa, GHSA-ghv9-86vm-4v8m ym.) — kehitysriippuvuus. Tavallinen
+`npm audit fix` (ei `--force`) korjasi sen ja kohdan 8:n `minimatch`-haavoittuvuuden (7/9 yhteensä)
+olemassa olevan semver-alueen sisällä, ilman `overrides`-pakotusta jota aiempi yritys olisi
+vaatinut. Ks. DECISIONS.md 2026-12-14.
+
+Jäljellä enää yksi kohdan 8 kahdesta: `postcss` (high) `next`:in sisällä, korjaus vaatisi
+`next@16.5.1`:n (pääversion nosto). Sama tilanne sisarprojektissa esinetti-web. Edelleen Jukan
+päätettävissä, haluaako Next 16 -migraation omana isompana tehtävänä molempiin repoihin.
+
+`npm run lint && npm run typecheck && npm run test` (168/168) ja `npm run build` vihreinä.
+Seuraava yöajo: tarkista, onko jompikumpi PLAN.md:n kahdesta kohdasta tai postcss/Next 16
+-päätös muuttunut, ennen kuin etsit uutta tehtävää.
