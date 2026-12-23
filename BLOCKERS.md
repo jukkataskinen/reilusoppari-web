@@ -495,3 +495,15 @@ päätettävissä, haluaako Next 16 -migraation omana isompana tehtävänä mole
 `npm run lint && npm run typecheck && npm run test` (168/168) ja `npm run build` vihreinä.
 Seuraava yöajo: tarkista, onko jompikumpi PLAN.md:n kahdesta kohdasta tai postcss/Next 16
 -päätös muuttunut, ennen kuin etsit uutta tehtävää.
+
+## Yöajo 2026-12-23: kriittiset `vite`/`cross-spawn`-haavoittuvuudet korjattu, muuten ennallaan
+
+Ei avoimia PR:iä tätä yöajoa aloitettaessa. `npm audit` löysi kaksi uutta kriittistä
+dev-riippuvuuden haavoittuvuutta (`vite`, `cross-spawn` – sama sisarprojektissa esinetti-web)
+ja neljä matalampaa; korjattu tavallisella `npm audit fix` olemassa olevan semver-alueen
+sisällä, ks. DECISIONS.md 2026-12-23.
+
+PLAN.md:n kaksi jäljellä olevaa merkitsemätöntä kohtaa (`LAUNCH_MODE=live`, aidot
+kuvakaappaukset) ovat ennallaan – molemmat Jukan tehtäviä tai riippuvat sovelluksen
+olemassaolosta. Jäljellä myös tuttu `postcss`/Next 16 -pääversiopäätös. Seuraava yöajo:
+tarkista, onko jokin näistä muuttunut, ennen kuin etsit uutta tehtävää.

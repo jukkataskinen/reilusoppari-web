@@ -4,6 +4,19 @@ Päätökset, jotka eivät ole CLAUDE.md:ssä. Uusin ensin.
 
 ---
 
+## 2026-12-23 — npm audit: kriittiset `vite`/`cross-spawn`-haavoittuvuudet korjattu
+
+`npm audit` löysi yöajon terveystarkistuksessa kaksi uutta kriittistä dev-riippuvuuden
+haavoittuvuutta (`vite` 8.3.0–8.3.6: etäkäytettävän kehityspalvelimen RCE,
+GHSA-p4f5-76q4-ffq7; `cross-spawn` 7.0.0–7.1.0: komentoinjektio Windowsissa, sama kuin
+2026-12-14 mutta ilmeisesti palannut lockfilen uudelleenresoloinnissa) ja neljä matalamman
+asteen haavoittuvuutta (`minimatch`, `semver`, `@typescript-eslint/*`). Sama tilanne
+sisarprojektissa esinetti-web. Kaikki ovat kehitysriippuvuuksia, eivät tuotantobundlessa.
+Korjattu tavallisella `npm audit fix` (ei `--force`) olemassa olevan semver-alueen sisällä –
+`package.json` ennallaan, vain `package-lock.json` muuttui. Jäljellä enää tuttu
+`postcss`/Next 16 -pääversioriippuvuus (BLOCKERS). `npm run lint && npm run typecheck &&
+npm run test` (168/168) ja `npm run build` vihreinä.
+
 ## 2026-12-14 — npm audit: 7/9 haavoittuvuutta korjattu, mukana kriittinen `cross-spawn`
 
 `npm audit` löysi yöajon terveystarkistuksessa 9 haavoittuvuutta (1 kriittinen, 7 moderate,
